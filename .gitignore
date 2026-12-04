@@ -1,0 +1,22 @@
+# 构建输出
+bin/
+obj/
+publish/
+
+# 运行时数据
+data/
+**/data/
+
+# FFmpeg 二进制（体积大，构建时需单独放置，见 README/handoff）
+tools/ffmpeg/
+tools/ffmpeg9/
+
+# 测试产物
+test/*.mp4
+*.frag.mp4
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vs/
+.vscode/

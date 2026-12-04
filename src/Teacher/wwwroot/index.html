@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#10121a">
+<title>生科课堂直播助手</title>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+
+<!-- 启动欢迎页（Adobe 风格） -->
+<div id="splash" class="splash">
+  <div class="splash-glow"></div>
+  <div class="splash-inner">
+    <img class="splash-emblem" src="assets/emblem-white.png" alt="校徽">
+    <h1 class="splash-title">生科课堂直播助手</h1>
+    <p class="splash-sub">湖北生物科技职业学院</p>
+    <p class="splash-motto">立德树人 · 勤学强能 · 奉献三农</p>
+    <div class="splash-bar"><span></span></div>
+    <p class="splash-ver">ClassroomCast · v1.0</p>
+  </div>
+</div>
+
+<!-- 加入频道 -->
+<div id="joinView" class="join-view">
+  <div class="join-card glass">
+    <img class="join-logo" src="assets/logo-white.png" alt="湖北生物科技职业学院">
+    <h1>生科课堂直播助手</h1>
+    <p class="join-server" id="joinServer"></p>
+    <label>频道密码</label>
+    <input type="password" id="inputPassword" placeholder="请输入教师提供的频道密码" autocomplete="off">
+    <label>昵称</label>
+    <input type="text" id="inputNickname" maxlength="20" placeholder="请输入你的昵称" autocomplete="off">
+    <button id="btnJoin" class="btn-primary">进入频道</button>
+    <p class="join-error" id="joinError"></p>
+  </div>
+</div>
+
+<!-- 观看主界面 -->
+<div id="mainView" class="main-view hidden">
+  <header class="topbar glass-bar">
+    <img class="topbar-icon" src="assets/icon-192.png" alt="">
+    <span class="topbar-title">生科课堂直播助手</span>
+    <span class="topbar-live"><i class="dot"></i>直播</span>
+    <span class="topbar-nick" id="myNick"></span>
+    <button id="btnRecord" class="btn btn-small">● 录制</button>
+    <button id="btnLeave" class="btn btn-small btn-danger">离开</button>
+  </header>
+
+  <div class="content">
+    <div class="stage">
+      <div class="video-card glass">
+        <div class="video-wrap" id="videoWrap">
+          <video id="video" autoplay muted playsinline></video>
+          <div class="danmaku-layer" id="danmakuLayer"></div>
+          <div class="video-overlay hidden" id="videoOverlay">
+            <p id="overlayText">连接中…</p>
+          </div>
+          <div class="toast" id="toast"></div>
+        </div>
+        <div class="video-controls">
+          <button id="btnPlay" class="btn btn-small">播放/暂停</button>
+          <button id="btnMute" class="btn btn-small">取消静音</button>
+          <button id="btnFullscreen" class="btn btn-small">全屏</button>
+          <span class="quality-label" id="qualityLabel"></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="side glass">
+      <div class="side-tabs">
+        <button class="tab active" data-tab="chat">弹幕互动</button>
+        <button class="tab" data-tab="files">课件文件 <span id="fileBadge" class="badge hidden"></span></button>
+      </div>
+
+      <div class="tab-page" id="page-chat">
+        <div class="chat-list" id="chatList"></div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" maxlength="200" placeholder="发条弹幕提问吧~">
+          <label class="danmaku-toggle" title="勾选后消息以弹幕形式飘过画面">
+            <input type="checkbox" id="chkDanmaku"> 弹幕
+          </label>
+          <button id="btnSend" class="btn btn-primary">发送</button>
+        </div>
+      </div>
+
+      <div class="tab-page hidden" id="page-files">
+        <div class="file-list" id="fileList"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="js/danmaku.js?v=4"></script>
+<script src="js/player.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+</body>
+</html>
